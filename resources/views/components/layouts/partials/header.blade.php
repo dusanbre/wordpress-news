@@ -4,13 +4,30 @@
     class="border-b-neutral-100 dark:border-b-neutral-800 dark:bg-neutral-900 bg-neutral-50 fixed inset-x-0 top-0 z-50 border-b"
 >
     <nav 
-        class="mx-auto flex items-center justify-between p-6 text-base-100 lg:px-8"
+        class="mx-auto flex items-center justify-between p-6 text-base-100 lg:px-8 max-w-7xl"
         aria-label="global"
     >
         <div class="flex pr-7">
                 <x-app.logo />
         </div>
 
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex lg:gap-x-8 flex-1">
+            <a href="{{ route('home') }}" wire:navigate class="text-sm font-semibold text-neutral-900 dark:text-neutral-200 hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors">
+                Blog
+            </a>
+            <a href="#" class="text-sm font-semibold text-neutral-900 dark:text-neutral-200 hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors">
+                Tutorials
+            </a>
+            <a href="#" class="text-sm font-semibold text-neutral-900 dark:text-neutral-200 hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors">
+                Plugins
+            </a>
+            <a href="#" class="text-sm font-semibold text-neutral-900 dark:text-neutral-200 hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors">
+                Newsletter
+            </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
         <div 
             class="flex lg:hidden gap-4 items-center"
         >
@@ -36,9 +53,18 @@
             </button>
         </div>
 
+        <!-- Desktop Right Side -->
         <div class="hidden gap-4 lg:flex lg:items-center lg:justify-end">
+            <button 
+                type="button"
+                class="text-neutral-900 dark:text-neutral-200 hover:text-neutral-600 dark:hover:text-neutral-400"
+                aria-label="Search"
+            >
+                <x-ui.icon name="magnifying-glass" class="size-5" />
+            </button>
+            
             @guest
-                <div class="space-x-4">
+                <div class="flex items-center gap-4">
                     <a href="{{ route('login') }}"
                        class="text-sm font-semibold leading-6 text-neutral-900 dark:text-neutral-200">Login</a>
                     <a href="{{ route('register') }}"
@@ -92,6 +118,16 @@
             </div>
             <div class="mt-6 flow-root">
                 <div class="-my-6 divide-y divide-base-200/10">
+                    <div class="space-y-2 py-6">
+                        <a href="{{ route('home') }}" wire:navigate
+                           class="-mx-3 block rounded-field px-3 py-2 text-base font-semibold leading-7 hover:bg-base-200/10">Blog</a>
+                        <a href="#"
+                           class="-mx-3 block rounded-field px-3 py-2 text-base font-semibold leading-7 hover:bg-base-200/10">Tutorials</a>
+                        <a href="#"
+                           class="-mx-3 block rounded-field px-3 py-2 text-base font-semibold leading-7 hover:bg-base-200/10">Plugins</a>
+                        <a href="#"
+                           class="-mx-3 block rounded-field px-3 py-2 text-base font-semibold leading-7 hover:bg-base-200/10">Newsletter</a>
+                    </div>
                     <div class="py-6">
                         @guest
                             <a href="{{ route('login') }}"
@@ -99,6 +135,15 @@
                             <a href="{{ route('register') }}"
                                class="mt-2 block rounded-md border ring-1 ring-base-200/10 bg-base-200/20 px-3 py-2.5 text-base font-semibold text-base-100">Register</a>
                         @endguest
+
+                        @auth
+                            <div class="space-y-2">
+                                <a href="{{ route('dashboard') }}" wire:navigate
+                                   class="-mx-3 block rounded-field px-3 py-2 text-base font-semibold leading-7 hover:bg-base-200/10">Dashboard</a>
+                                <a href="{{ route('settings') }}" wire:navigate
+                                   class="-mx-3 block rounded-field px-3 py-2 text-base font-semibold leading-7 hover:bg-base-200/10">Settings</a>
+                            </div>
+                        @endauth
                     </div>
                 </div>
             </div>
